@@ -1024,3 +1024,36 @@ html, body {
     font-size: 7px;
   }
 }
+
+
+/* Footer palette aligned with the portfolio's warm cream and cocoa-brown theme. */
+.footer-landing {
+  color: #30271f;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 72%), transparent 52%),
+    linear-gradient(180deg, #f7f4eb 0%, #eeeade 100%);
+}
+.footer-topline,
+.footer-bottomline {
+  color: rgb(48 39 31 / 68%);
+}
+.footer-nav-hint {
+  color: #81766a;
+}
+.footer-floating-nav a {
+  border-color: rgb(48 39 31 / 38%);
+  color: #30271f;
+  background: rgb(255 253 248 / 48%);
+}
+.footer-floating-nav a:hover,
+.footer-floating-nav a:focus-visible {
+  color: #fffdf8;
+  background: #30271f;
+}
+.footer-wordmark {
+  color: #30271f;
+}
+.footer-bottomline {
+  border-top-color: rgb(48 39 31 / 24%);
+}
+.footer-bottomline i { color: #9a7258; }
