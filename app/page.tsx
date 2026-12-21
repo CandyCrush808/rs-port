@@ -178,12 +178,12 @@ export default function Page() {
         </div>
       </section>
 
-      <div className="word-marquee more-to-come-marquee" aria-label="More to Come">
+      <div className="word-marquee more-to-come-marquee" aria-label="That's a Wrap, More to Come">
         <div className="word-marquee-track" aria-hidden="true">
           {[0, 1].map((group) => (
             <div className="word-marquee-group" key={group}>
-              {Array.from({ length: 8 }, (_, index) => (
-                <span className="marquee-phrase" key={index}>More to Come <i>✦</i></span>
+              {Array.from({ length: 4 }, (_, index) => (
+                <span className="marquee-phrase" key={index}>That’s a Wrap <i>✦</i> More to Come <i>✦</i></span>
               ))}
             </div>
           ))}
