@@ -1692,3 +1692,25 @@ html, body {
   letter-spacing: -.045em;
   line-height: 1.2;
 }
+
+/* Soft visual handoff from the warm Achievements section into the illustrated Contact page. */
+.contact-page {
+  isolation: isolate;
+}
+.contact-page::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: clamp(110px, 17vw, 230px);
+  background: linear-gradient(
+    180deg,
+    #f7f4eb 0%,
+    rgb(247 244 235 / 82%) 24%,
+    rgb(247 244 235 / 42%) 58%,
+    rgb(247 244 235 / 0%) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
