@@ -170,7 +170,7 @@ export default function Page() {
               <defs>
                 <path id="contact-orbit-path" d="M160,160 m-126,0 a126,126 0 1,1 252,0 a126,126 0 1,1 -252,0" />
               </defs>
-              <text><textPath href="#contact-orbit-path">LET’S GET IN TOUCH · LET’S GET IN TOUCH · </textPath></text>
+              <text textLength="790" lengthAdjust="spacing"><textPath href="#contact-orbit-path" startOffset="0%">LET’S GET IN TOUCH · LET’S GET IN TOUCH · </textPath></text>
             </svg>
             <span>OR JUST SAY<br />HELLO</span>
           </a>
