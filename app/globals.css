@@ -151,3 +151,29 @@ body { color: var(--foreground); }
     font-size: clamp(42px, 10.5vw, 66px);
   }
 }
+
+.break-surface {
+  position: absolute;
+  z-index: 5;
+  left: clamp(28px, 7.2vw, 120px);
+  bottom: clamp(24px, 5vh, 56px);
+  margin: 0;
+  color: #30271f;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(10px, .9vw, 13px);
+  font-weight: 600;
+  letter-spacing: .18em;
+  pointer-events: none;
+}
+.break-surface span {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .break-surface {
+    left: 7vw;
+    bottom: 24px;
+    font-size: 10px;
+  }
+}
