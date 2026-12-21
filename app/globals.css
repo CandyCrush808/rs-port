@@ -1802,3 +1802,62 @@ html, body {
   }
   .contact-socials .contact-or-pill { min-width: 58px; }
 }
+
+
+/* Preserve the original contact composition; only render its social links as outline pills. */
+.contact-email {
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+.contact-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.contact-socials a {
+  display: inline-flex;
+  min-width: 132px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 27px;
+  border: 1.5px solid rgb(48 39 31 / 48%);
+  border-radius: 999px;
+  color: #30271f;
+  background: rgb(248 246 237 / 28%);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.contact-socials a:hover {
+  color: #eeeade;
+  border-color: #30271f;
+  background: #30271f;
+  transform: translateY(-2px);
+  opacity: 1;
+}
+.contact-orbit-link { z-index: 2; }
+.contact-orbit { display: block; visibility: visible; opacity: 1; }
+.contact-orbit text {
+  fill: #5b4030;
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+}
+.contact-orbit-link > span {
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+@media (max-width: 700px) {
+  .contact-socials { gap: 10px; }
+  .contact-socials a {
+    min-width: 112px;
+    min-height: 44px;
+    padding: 8px 20px;
+    font-size: 15px;
+  }
+}
