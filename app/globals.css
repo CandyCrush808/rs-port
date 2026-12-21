@@ -1661,3 +1661,24 @@ html, body {
   .contact-orbit text { font-size: 25px; }
   .contact-page-note { right: 0; bottom: 2px; font-size: 7px; }
 }
+
+
+/* Keep the main navigation available while scrolling and let its active pill follow the section. */
+.hero-nav {
+  position: fixed !important;
+  top: clamp(14px, 2.4vh, 26px) !important;
+  z-index: 1000 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-nav a {
+  transition: background 240ms ease, color 200ms ease, transform 200ms ease;
+}
+@media (max-width: 700px) {
+  .hero-nav {
+    top: 10px !important;
+    width: calc(100% - 20px) !important;
+  }
+}
