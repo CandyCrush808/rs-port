@@ -111,3 +111,43 @@ body { color: var(--foreground); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Introductory text layered over the full-screen scratch artwork */
+.hero-intro {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: clamp(28px, 7.2vw, 120px);
+  width: min(48vw, 620px);
+  transform: translateY(-50%);
+  color: #30271f;
+  pointer-events: none;
+  text-shadow: 0 1px 14px rgb(248 242 224 / 22%);
+}
+.hero-greeting {
+  margin: 0 0 clamp(12px, 2vh, 22px) 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(15px, 1.5vw, 21px);
+  letter-spacing: .08em;
+}
+.hero-intro h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 6.1vw, 92px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 500;
+}
+.hero-intro h1 span { font-style: italic; }
+@media (max-width: 640px) {
+  .hero-intro {
+    top: 43%;
+    left: 7vw;
+    width: 84vw;
+  }
+  .hero-greeting { font-size: 14px; }
+  .hero-intro h1 {
+    max-width: 86vw;
+    font-size: clamp(42px, 10.5vw, 66px);
+  }
+}
