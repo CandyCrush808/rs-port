@@ -181,11 +181,6 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
         onLostPointerCapture={finishStroke}
       />
       <canvas ref={borderCanvasRef} className="scratch-border-canvas" aria-hidden="true" />
-      <div className={`scratch-invite${started || complete ? ' is-hidden' : ''}`} aria-hidden="true">
-        <span className="invite-spark" />
-        <span>Scratch to discover</span>
-      </div>
-      <span className="image-index" aria-hidden="true">{complete ? '02' : '01'}</span>
       <span className="sr-only" aria-live="polite">{complete ? 'Second illustration revealed' : ''}</span>
     </div>
   )
