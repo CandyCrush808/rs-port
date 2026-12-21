@@ -134,3 +134,36 @@ h1 { margin: 0; font-family: var(--font-serif), Georgia, serif; font-size: clamp
   .portfolio-shell { width: calc(100% - 28px); }
   .art-caption { letter-spacing: .06em; }
 }
+
+/* Full-bleed, image-led scratch-reveal hero */
+.hero-image-only {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: clamp(18px, 3vh, 34px) 0;
+}
+.hero-image-only .hero-art {
+  width: 100%;
+  max-width: 1280px;
+  justify-self: auto;
+}
+.hero-image-only .scratch-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(72svh, 760px);
+  margin-inline: auto;
+  border-radius: 8px;
+}
+.hero-image-only .scratch-frame img,
+.hero-image-only .scratch-canvas,
+.hero-image-only .scratch-border-canvas {
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .hero-image-only { padding: 28px 0; }
+  .hero-image-only .scratch-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 68svh;
+  }
+}
