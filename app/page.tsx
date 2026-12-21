@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { ScratchReveal } from '@/components/scratch-reveal'
 
 const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Contact']
@@ -19,22 +19,6 @@ const achievementCards = [
 
 export default function Page() {
   const [activeItem, setActiveItem] = useState('Home')
-  const [footerInView, setFooterInView] = useState(false)
-  const footerRef = useRef<HTMLElement | null>(null)
-
-  useEffect(() => {
-    const footer = footerRef.current
-    if (!footer || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setFooterInView(true)
-        observer.disconnect()
-      }
-    }, { threshold: 0.18 })
-    observer.observe(footer)
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <main className="portfolio-page">
       <nav className="hero-nav" aria-label="Main navigation">
