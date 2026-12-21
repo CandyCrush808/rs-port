@@ -32,6 +32,21 @@ export default function Page() {
         <p className="break-surface">BREAK THE SURFACE <span aria-hidden="true">↗</span></p>
       </section>
 
+      <div className="word-marquee" aria-label="Dreamer, Thinker, Creator">
+        <div className="word-marquee-track" aria-hidden="true">
+          <div className="word-marquee-group">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span className="marquee-phrase" key={index}>Dreamer <i>✦</i> Thinker <i>✦</i> Creator <i>✦</i></span>
+            ))}
+          </div>
+          <div className="word-marquee-group">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span className="marquee-phrase" key={index}>Dreamer <i>✦</i> Thinker <i>✦</i> Creator <i>✦</i></span>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <section className="about-section" id="about" aria-labelledby="about-heading">
         <div className="about-inner">
           <p className="about-eyebrow">GET TO KNOW ME <span>— 01</span></p>
