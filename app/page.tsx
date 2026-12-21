@@ -160,28 +160,43 @@ export default function Page() {
         </div>
       </section>
 
-      <footer ref={footerRef} className={"site-footer" + (footerInView ? " is-visible" : "")} aria-label="Portfolio footer">
-        <div className="footer-landing">
-          <div className="footer-topline">
+      <footer className="site-footer say-hello-footer" aria-label="Portfolio footer">
+        <div className="footer-hello">
+          <div className="footer-hello-heading">
+            <span className="footer-sticker footer-sticker-left">OPEN TO<br />NEW IDEAS ↗</span>
+            <h2>SAY HELLO<span className="footer-hello-period">.</span></h2>
+            <span className="footer-sticker footer-sticker-right">hey!</span>
+          </div>
+          <div className="footer-info-grid">
+            <div className="footer-info-column footer-start-project">
+              <p className="footer-label">START A PROJECT</p>
+              <a className="footer-email-link" href="#contact">Have an idea?<br />Let’s talk. ↗</a>
+              <a className="footer-book-link" href="#contact">GET IN TOUCH <span>↗</span></a>
+            </div>
+            <div className="footer-info-column">
+              <p className="footer-label">PAGES</p>
+              {navigation.map((item) => (
+                <a key={item} href={item === 'Home' ? '#home' : `#${item.toLowerCase()}`} onClick={() => setActiveItem(item)}>{item.toUpperCase()}</a>
+              ))}
+            </div>
+            <div className="footer-info-column">
+              <p className="footer-label">WHAT I DO</p>
+              <a href="#skills">FRONT-END DEVELOPMENT</a>
+              <a href="#skills">UI / UX EXPLORATION</a>
+              <a href="#projects">CREATIVE PROJECTS</a>
+              <a href="#contact">COLLABORATIONS</a>
+            </div>
+            <div className="footer-info-column footer-social-column">
+              <p className="footer-label">SAY HI</p>
+              <a href="#contact">LET’S CONNECT ↗</a>
+              <a href="#contact">HAVE A PROJECT IN MIND?</a>
+              <p className="footer-location-note">MADE WITH CURIOSITY<br />AND A LITTLE BIT OF MAGIC ✳</p>
+            </div>
+          </div>
+          <div className="footer-legal-line">
             <span>© {new Date().getFullYear()} RADHIKA SURYAWANSHA</span>
-            <span>THANKS FOR SCROLLING — STAY CURIOUS</span>
+            <span>DESIGNED & BUILT WITH CARE</span>
             <a href="#home">BACK TO TOP ↑</a>
-          </div>
-          <p className="footer-nav-hint">TAKE ANOTHER LOOK AROUND</p>
-          <nav className="footer-floating-nav" aria-label="Explore the portfolio again">
-            {navigation.map((item) => (
-              <a key={item} href={item === 'Home' ? '#home' : `#${item.toLowerCase()}`} onClick={() => setActiveItem(item)}>
-                {item}<span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </nav>
-          <div className="footer-wordmark" aria-label="Radhika Suryawanshi">
-            <span>Radhika</span>
-            <span className="footer-wordmark-last">Suryawanshi</span>
-          </div>
-          <div className="footer-bottomline">
-            <span>CREATIVE DEVELOPER · DREAMER · THINKER</span>
-            <span>MADE WITH CURIOSITY <i>✳</i></span>
           </div>
         </div>
       </footer>
