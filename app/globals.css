@@ -1502,3 +1502,32 @@ html, body {
     border-bottom: 0;
   }
 }
+
+
+/* Make the footer part of the page canvas — no inset card or separate frame. */
+.site-footer.say-hello-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #eeeade;
+}
+.say-hello-footer .footer-hello {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid rgb(23 22 21 / 13%);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.say-hello-footer .footer-hello-heading {
+  border-bottom: 1px solid rgb(23 22 21 / 13%);
+}
+.say-hello-footer .footer-info-column {
+  border-color: rgb(23 22 21 / 13%);
+}
+.say-hello-footer .footer-legal-line {
+  border-top-color: rgb(23 22 21 / 13%);
+}
