@@ -505,8 +505,8 @@ html, body {
 .marquee-phrase {
   display: inline-flex;
   align-items: center;
-  gap: clamp(9px, 1.4vw, 20px);
-  padding: 0 clamp(10px, 1.25vw, 18px);
+  gap: clamp(16px, 2.4vw, 34px);
+  padding: 0 clamp(18px, 2.2vw, 32px);
   white-space: nowrap;
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(19px, 2vw, 27px);
@@ -514,7 +514,7 @@ html, body {
   letter-spacing: -.035em;
 }
 .marquee-phrase i {
-  color: #c7c5bf;
+  color: #000;
   font-size: .82em;
   font-style: normal;
 }
