@@ -144,6 +144,43 @@ export default function Page() {
           <div className="contact-footer"><span>RADHIKA SURYAWANSHA</span><a href="#home" onClick={() => setActiveItem('Home')}>BACK TO TOP ↑</a></div>
         </div>
       </section>
+
+      <footer className="site-footer" aria-label="Portfolio footer">
+        <div className="footer-panel">
+          <div className="footer-emblem" aria-hidden="true">✳</div>
+          <div className="footer-brand">
+            <p className="footer-overline">A LITTLE ABOUT WHAT I DO</p>
+            <h2>Radhika<br /><em>Suryawanshi</em></h2>
+            <p className="footer-tagline">Curious mind. Creative spirit.<br />Always making something.</p>
+            <a className="footer-contact-button" href="#contact">LET’S CONNECT <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="footer-columns">
+            <div className="footer-column">
+              <h3>CONTACT</h3>
+              <a href="#contact">Say hello</a>
+              <a href="#contact">Work together</a>
+              <a href="#contact">Get in touch ↗</a>
+            </div>
+            <div className="footer-column">
+              <h3>EXPLORE</h3>
+              <a href="#about">About me</a>
+              <a href="#skills">My skills</a>
+              <a href="#projects">Projects</a>
+              <a href="#achievements">Achievements</a>
+            </div>
+            <div className="footer-column">
+              <h3>FIND ME</h3>
+              <a href="#contact">Let’s connect</a>
+              <a href="#home">Back to top ↑</a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} RADHIKA SURYAWANSHA</span>
+            <span>MADE WITH CURIOSITY <i>✳</i></span>
+            <a href="#home">BACK TO TOP ↑</a>
+          </div>
+        </div>
+      </footer>
     </main>
   )
 }
