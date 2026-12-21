@@ -133,14 +133,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="portfolio-section contact-section" id="contact" aria-labelledby="contact-heading">
-        <div className="section-inner contact-inner">
-          <p className="section-eyebrow">HAVE SOMETHING IN MIND? <span>— 05</span></p>
-          <p className="contact-kicker">THE NEXT GOOD THING STARTS WITH A HELLO.</p>
-          <h2 id="contact-heading">Let’s make<br /><em>it happen.</em></h2>
-          <p className="contact-copy">Have an idea, an opportunity, or just want to say hello? I’d love to hear from you.</p>
-          <a className="contact-cta" href="mailto:">GET IN TOUCH <span aria-hidden="true">↗</span></a>
-          <div className="contact-footer"><span>RADHIKA SURYAWANSHA</span><a href="#home" onClick={() => setActiveItem('Home')}>BACK TO TOP ↑</a></div>
+      <section className="contact-section contact-page" id="contact" aria-labelledby="contact-heading">
+        <div className="contact-page-content">
+          <a className="contact-email" id="contact-heading" href="mailto:radhikasuryawanshi@gmail.com">EMAIL@GMAIL.COM</a>
+          <div className="contact-socials">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">linkedin</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer">github</a>
+          </div>
+          <a className="contact-orbit-link" href="mailto:radhikasuryawanshi@gmail.com" aria-label="Let's get in touch">
+            <svg className="contact-orbit" viewBox="0 0 320 320" role="img" aria-hidden="true">
+              <defs>
+                <path id="contact-orbit-path" d="M160,160 m-126,0 a126,126 0 1,1 252,0 a126,126 0 1,1 -252,0" />
+              </defs>
+              <text><textPath href="#contact-orbit-path">LET’S GET IN TOUCH · LET’S GET IN TOUCH · </textPath></text>
+            </svg>
+            <span>OR JUST SAY<br />HELLO</span>
+          </a>
+          <p className="contact-page-note">HAVE A LOVELY DAY ✳</p>
         </div>
       </section>
 
