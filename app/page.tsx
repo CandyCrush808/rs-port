@@ -135,12 +135,12 @@ export default function Page() {
 
       <section className="contact-section contact-page" id="contact" aria-labelledby="contact-heading">
         <div className="contact-page-content">
-          <a className="contact-email" id="contact-heading" href="mailto:radhikasuryawanshi@gmail.com">EMAIL@GMAIL.COM</a>
+          <a className="contact-email" id="contact-heading" href="mailto:">EMAIL@GMAIL.COM</a>
           <div className="contact-socials">
             <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">linkedin</a>
             <a href="https://github.com/" target="_blank" rel="noreferrer">github</a>
           </div>
-          <a className="contact-orbit-link" href="mailto:radhikasuryawanshi@gmail.com" aria-label="Let's get in touch">
+          <a className="contact-orbit-link" href="mailto:" aria-label="Let's get in touch">
             <svg className="contact-orbit" viewBox="0 0 320 320" role="img" aria-hidden="true">
               <defs>
                 <path id="contact-orbit-path" d="M160,160 m-126,0 a126,126 0 1,1 252,0 a126,126 0 1,1 -252,0" />
