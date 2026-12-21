@@ -5,26 +5,39 @@ import { ScratchReveal } from '@/components/scratch-reveal'
 
 const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Contact']
 
+const skills = ['HTML & CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript', 'UI / UX Design']
+const projectCards = [
+  { number: '01', title: 'A project in progress', detail: 'A space to introduce a project, the problem it solves, and the ideas behind the experience.' },
+  { number: '02', title: 'Something I created', detail: 'Showcase the tools, technologies, and creative decisions that brought this work to life.' },
+  { number: '03', title: 'More experiments', detail: 'A collection of experiments, explorations, and things I have enjoyed building.' },
+]
+const achievementCards = [
+  { number: '01', title: 'Milestones', detail: 'Add a meaningful milestone, award, or recognition here.' },
+  { number: '02', title: 'Learning & growth', detail: 'Highlight a course, certification, workshop, or learning achievement.' },
+  { number: '03', title: 'Beyond the screen', detail: 'Share a competition, collaboration, or personal accomplishment.' },
+]
+
 export default function Page() {
   const [activeItem, setActiveItem] = useState('Home')
 
   return (
     <main className="portfolio-page">
+      <nav className="hero-nav" aria-label="Main navigation">
+        {navigation.map((item) => (
+          <a
+            key={item}
+            href={item === 'Home' ? '#home' : `#${item.toLowerCase()}`}
+            className={activeItem === item ? 'is-active' : ''}
+            aria-current={activeItem === item ? 'page' : undefined}
+            onClick={() => setActiveItem(item)}
+          >
+            {item}
+          </a>
+        ))}
+      </nav>
+
       <section className="background-stage" id="home" aria-label="Radhika's portfolio home page. Scratch the illustration to reveal the second portrait.">
         <ScratchReveal onComplete={() => undefined} />
-        <nav className="hero-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a
-              key={item}
-              href={item === 'Home' ? '#home' : `#${item.toLowerCase()}`}
-              className={activeItem === item ? 'is-active' : ''}
-              aria-current={activeItem === item ? 'page' : undefined}
-              onClick={() => setActiveItem(item)}
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
         <section className="hero-intro" aria-label="Introduction">
           <p className="hero-greeting">Hello,</p>
           <h1>I'm <span>Radhika</span><br />Suryawanshi</h1>
@@ -34,16 +47,13 @@ export default function Page() {
 
       <div className="word-marquee" aria-label="Dreamer, Thinker, Creator">
         <div className="word-marquee-track" aria-hidden="true">
-          <div className="word-marquee-group">
-            {Array.from({ length: 6 }, (_, index) => (
-              <span className="marquee-phrase" key={index}>Dreamer <i>✦</i> Thinker <i>✦</i> Creator <i>✦</i></span>
-            ))}
-          </div>
-          <div className="word-marquee-group">
-            {Array.from({ length: 6 }, (_, index) => (
-              <span className="marquee-phrase" key={index}>Dreamer <i>✦</i> Thinker <i>✦</i> Creator <i>✦</i></span>
-            ))}
-          </div>
+          {[0, 1].map((group) => (
+            <div className="word-marquee-group" key={group}>
+              {Array.from({ length: 6 }, (_, index) => (
+                <span className="marquee-phrase" key={index}>Dreamer <i>✦</i> Thinker <i>✦</i> Creator <i>✦</i></span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -63,6 +73,75 @@ export default function Page() {
             </div>
           </div>
           <div className="about-bottomline"><span>RADHIKA SURYAWANSHI</span><span>CURIOUS BY NATURE · CREATIVE BY CHOICE</span></div>
+        </div>
+      </section>
+
+      <section className="portfolio-section skills-section" id="skills" aria-labelledby="skills-heading">
+        <div className="section-inner">
+          <p className="section-eyebrow">WHAT I WORK WITH <span>— 02</span></p>
+          <div className="section-heading-row">
+            <h2 id="skills-heading">Tools of<br /><em>my trade.</em></h2>
+            <p className="section-intro">A growing toolkit for turning curious ideas into thoughtful digital experiences.</p>
+          </div>
+          <div className="skills-grid">
+            {skills.map((skill, index) => (
+              <div className="skill-item" key={skill}>
+                <span className="skill-index">0{index + 1}</span>
+                <span className="skill-name">{skill}</span>
+                <span className="skill-star" aria-hidden="true">✳</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="portfolio-section projects-section" id="projects" aria-labelledby="projects-heading">
+        <div className="section-inner">
+          <p className="section-eyebrow">A FEW THINGS I’VE MADE <span>— 03</span></p>
+          <div className="section-heading-row">
+            <h2 id="projects-heading">Selected<br /><em>projects.</em></h2>
+            <p className="section-intro">A home for the ideas, experiments, and digital experiences I bring to life.</p>
+          </div>
+          <div className="feature-grid">
+            {projectCards.map((project) => (
+              <article className="feature-card project-card" key={project.number}>
+                <span className="feature-number">{project.number} / PROJECT</span>
+                <div className="feature-art" aria-hidden="true"><span>✳</span></div>
+                <h3>{project.title}</h3>
+                <p>{project.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="portfolio-section achievements-section" id="achievements" aria-labelledby="achievements-heading">
+        <div className="section-inner">
+          <p className="section-eyebrow">SMALL WINS, BIG LESSONS <span>— 04</span></p>
+          <div className="section-heading-row">
+            <h2>Little<br /><em>victories.</em></h2>
+            <p className="section-intro" id="achievements-heading">Progress is made of moments worth remembering — this is where they belong.</p>
+          </div>
+          <div className="achievement-list">
+            {achievementCards.map((achievement) => (
+              <article className="achievement-item" key={achievement.number}>
+                <span className="achievement-number">{achievement.number}</span>
+                <div><h3>{achievement.title}</h3><p>{achievement.detail}</p></div>
+                <span className="achievement-mark" aria-hidden="true">↗</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="portfolio-section contact-section" id="contact" aria-labelledby="contact-heading">
+        <div className="section-inner contact-inner">
+          <p className="section-eyebrow">HAVE SOMETHING IN MIND? <span>— 05</span></p>
+          <p className="contact-kicker">THE NEXT GOOD THING STARTS WITH A HELLO.</p>
+          <h2 id="contact-heading">Let’s make<br /><em>it happen.</em></h2>
+          <p className="contact-copy">Have an idea, an opportunity, or just want to say hello? I’d love to hear from you.</p>
+          <a className="contact-cta" href="mailto:">GET IN TOUCH <span aria-hidden="true">↗</span></a>
+          <div className="contact-footer"><span>RADHIKA SURYAWANSHA</span><a href="#home" onClick={() => setActiveItem('Home')}>BACK TO TOP ↑</a></div>
         </div>
       </section>
     </main>
