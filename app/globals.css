@@ -1692,3 +1692,125 @@ html, body {
   letter-spacing: -.045em;
   line-height: 1.2;
 }
+
+
+/* Contact section: match the portfolio's warm cream palette and editorial typography. */
+.contact-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(82px, 10vw, 140px) clamp(28px, 8vw, 128px) clamp(38px, 5vw, 72px);
+  overflow: hidden;
+  color: #30271f;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(255 255 255 / 62%), transparent 42%),
+    radial-gradient(ellipse at 88% 82%, rgb(218 196 158 / 22%), transparent 38%),
+    #eeeade;
+  background-image: none;
+}
+.contact-page-content {
+  display: flex;
+  flex-direction: column;
+  width: min(1160px, 100%);
+  min-height: calc(100svh - clamp(120px, 15vw, 212px));
+  margin: 0 auto;
+}
+.contact-email {
+  display: inline-block;
+  max-width: 100%;
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(48px, 8.4vw, 118px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: .98;
+  letter-spacing: -.065em;
+  text-decoration: none;
+  white-space: normal;
+  transform: none;
+}
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 58px);
+  margin-top: clamp(28px, 4vw, 52px);
+}
+.contact-socials a {
+  color: #655b50;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(11px, .9vw, 13px);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+.contact-socials a:hover {
+  color: #9a7258;
+  transform: translateY(-2px);
+}
+.contact-orbit-link {
+  position: absolute;
+  left: auto;
+  right: clamp(12px, 5vw, 72px);
+  bottom: clamp(18px, 4vw, 58px);
+  display: grid;
+  width: clamp(220px, 24vw, 340px);
+  aspect-ratio: 1;
+  place-items: center;
+  color: #30271f;
+  text-decoration: none;
+}
+.contact-orbit text {
+  fill: #9a7258;
+  font-family: var(--font-mono), monospace;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+.contact-orbit-link > span {
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(18px, 2vw, 27px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  text-align: center;
+}
+.contact-page-note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  color: #81766a;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+@media (max-width: 700px) {
+  .contact-page {
+    min-height: 88svh;
+    padding: 82px 7vw 30px;
+    background-position: center;
+  }
+  .contact-page-content { min-height: calc(88svh - 112px); }
+  .contact-email {
+    max-width: 100%;
+    font-size: clamp(44px, 12vw, 76px);
+  }
+  .contact-socials {
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .contact-socials a { font-size: 10px; }
+  .contact-orbit-link {
+    right: 2vw;
+    bottom: 30px;
+    width: clamp(190px, 52vw, 260px);
+  }
+  .contact-orbit text { font-size: 22px; }
+  .contact-page-note { right: 0; bottom: 0; font-size: 7px; }
+}
