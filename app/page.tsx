@@ -165,7 +165,6 @@ export default function Page() {
             <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">linkedin</a>
             <a href="https://github.com/" target="_blank" rel="noreferrer">github</a>
             <a href="mailto:">email</a>
-            <a className="contact-or-pill" href="mailto:">or</a>
           </div>
           <p className="contact-page-note">HAVE A LOVELY DAY ✳</p>
         </div>
