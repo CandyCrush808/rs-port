@@ -1070,15 +1070,15 @@ html, body {
 .footer-floating-nav a:nth-child(4) { --fall-tilt: 7deg; }
 .footer-floating-nav a:nth-child(5) { --fall-tilt: -6deg; }
 .footer-floating-nav a:nth-child(6) { --fall-tilt: 4deg; }
-.footer-landing.is-visible .footer-floating-nav a {
+.site-footer.is-visible .footer-floating-nav a {
   animation: footer-pill-drop 900ms cubic-bezier(.2,.85,.28,1.18) forwards;
 }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(1) { animation-delay: 80ms; }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(2) { animation-delay: 190ms; }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(3) { animation-delay: 300ms; }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(4) { animation-delay: 410ms; }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(5) { animation-delay: 520ms; }
-.footer-landing.is-visible .footer-floating-nav a:nth-child(6) { animation-delay: 630ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(1) { animation-delay: 80ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(2) { animation-delay: 190ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(3) { animation-delay: 300ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(4) { animation-delay: 410ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(5) { animation-delay: 520ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(6) { animation-delay: 630ms; }
 @keyframes footer-pill-drop {
   0% {
     opacity: 0;
