@@ -887,3 +887,140 @@ html, body {
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
   .footer-bottom { flex-wrap: wrap; line-height: 1.6; }
 }
+
+
+/* Full-bleed kinetic wordmark footer with section links floating above the name. */
+.site-footer {
+  padding: 0;
+  background: #eeeade;
+}
+.footer-landing {
+  position: relative;
+  min-height: clamp(470px, 62vw, 760px);
+  padding: 24px clamp(20px, 4.5vw, 68px) 22px;
+  overflow: hidden;
+  border-radius: 0;
+  color: #10271d;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgb(255 255 255 / 24%), transparent 45%),
+    linear-gradient(180deg, #62d99e 0%, #49c98b 58%, #278b61 100%);
+}
+.footer-topline,
+.footer-bottomline {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: rgb(12 46 32 / 72%);
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.footer-topline a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer-nav-hint {
+  position: relative;
+  z-index: 3;
+  margin: clamp(52px, 8vw, 100px) 0 18px;
+  color: rgb(12 46 32 / 68%);
+  text-align: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+.footer-floating-nav {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 1.6vw, 20px);
+  width: min(880px, 100%);
+  margin: 0 auto;
+}
+.footer-floating-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid rgb(14 57 39 / 48%);
+  border-radius: 999px;
+  color: #103b29;
+  background: rgb(225 255 236 / 12%);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(10px, .9vw, 13px);
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.footer-floating-nav a span { font-size: 11px; }
+.footer-floating-nav a:hover,
+.footer-floating-nav a:focus-visible {
+  color: #f2fff6;
+  background: #103b29;
+  transform: translateY(-4px);
+  outline: none;
+}
+.footer-wordmark {
+  position: absolute;
+  right: 0;
+  bottom: clamp(52px, 7vw, 92px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #0a1711;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(100px, 19.5vw, 290px);
+  font-weight: 800;
+  line-height: .68;
+  letter-spacing: -.105em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.footer-wordmark-last {
+  margin-top: .16em;
+  font-size: .43em;
+  letter-spacing: -.075em;
+}
+.footer-bottomline {
+  position: absolute;
+  right: clamp(20px, 4.5vw, 68px);
+  bottom: 22px;
+  left: clamp(20px, 4.5vw, 68px);
+  padding-top: 14px;
+  border-top: 1px solid rgb(12 46 32 / 30%);
+}
+.footer-bottomline i { color: #103b29; font-style: normal; }
+@media (max-width: 700px) {
+  .footer-landing {
+    min-height: 520px;
+    padding: 18px 16px 20px;
+  }
+  .footer-topline {
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+  .footer-topline span:nth-child(2) { display: none; }
+  .footer-nav-hint { margin-top: 68px; }
+  .footer-floating-nav { max-width: 360px; gap: 9px; }
+  .footer-floating-nav a { padding: 8px 11px; font-size: 10px; }
+  .footer-wordmark {
+    bottom: 92px;
+    font-size: clamp(78px, 21vw, 148px);
+  }
+  .footer-bottomline {
+    right: 16px;
+    left: 16px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 7px;
+  }
+}
