@@ -473,3 +473,55 @@ html, body {
   .about-copy { font-size: 15px; }
   .about-bottomline { flex-direction: column; gap: 8px; }
 }
+
+
+/* Continuous rightward-moving identity ticker between hero and About */
+.word-marquee {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: clamp(48px, 5.2vw, 68px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-top: 2px solid #30271f;
+  border-bottom: 2px solid #30271f;
+  background: #fffefa;
+  color: #292720;
+}
+.word-marquee-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  animation: marquee-right 34s linear infinite;
+  will-change: transform;
+}
+.word-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: max-content;
+}
+.marquee-phrase {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(9px, 1.4vw, 20px);
+  padding: 0 clamp(10px, 1.25vw, 18px);
+  white-space: nowrap;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.marquee-phrase i {
+  color: #c7c5bf;
+  font-size: .82em;
+  font-style: normal;
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-marquee-track { animation: none; }
+}
