@@ -333,3 +333,20 @@ body { color: var(--foreground); }
     font-size: 11px;
   }
 }
+
+
+/* Inactive nav labels sit directly on the transparent capsule. */
+.hero-nav a,
+.hero-nav a:not(.is-active),
+.hero-nav a:not(.is-active):hover,
+.hero-nav a:not(.is-active):focus,
+.hero-nav a:not(.is-active):focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.hero-nav a.is-active {
+  background: #fffdf8 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
