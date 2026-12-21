@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ScratchReveal } from '@/components/scratch-reveal'
 
 const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Contact']
@@ -19,6 +19,31 @@ const achievementCards = [
 
 export default function Page() {
   const [activeItem, setActiveItem] = useState('Home')
+
+  useEffect(() => {
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'achievements', 'contact']
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) {
+        const match = navigation.find((item) => item.toLowerCase() === visible.target.id)
+        if (match) setActiveItem(match)
+      }
+    }, {
+      rootMargin: '-18% 0px -55% 0px',
+      threshold: [0, 0.15, 0.35, 0.55, 0.75],
+    })
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <main className="portfolio-page">
       <nav className="hero-nav" aria-label="Main navigation">
