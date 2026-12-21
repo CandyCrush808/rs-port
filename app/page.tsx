@@ -158,6 +158,18 @@ export default function Page() {
         </div>
       </section>
 
+      <div className="word-marquee more-to-come-marquee" aria-label="More to Come">
+        <div className="word-marquee-track" aria-hidden="true">
+          {[0, 1].map((group) => (
+            <div className="word-marquee-group" key={group}>
+              {Array.from({ length: 8 }, (_, index) => (
+                <span className="marquee-phrase" key={index}>More to Come <i>✦</i></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <section className="contact-section contact-page" id="contact" aria-labelledby="contact-heading">
         <div className="contact-page-content">
           <a className="contact-email" id="contact-heading" href="mailto:">EMAIL@GMAIL.COM</a>
