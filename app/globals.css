@@ -1727,3 +1727,18 @@ html, body {
 .contact-page-note {
   color: #81766a;
 }
+
+
+/* Make the existing rotating circular lettering clearly visible without moving it. */
+.contact-orbit-link {
+  z-index: 2;
+}
+.contact-orbit {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+.contact-orbit text {
+  fill: #5b4030;
+  opacity: 1;
+}
