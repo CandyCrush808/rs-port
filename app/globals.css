@@ -1103,3 +1103,53 @@ html, body {
     animation: none !important;
   }
 }
+
+
+/* Land the falling navigation pills directly over the oversized footer lettering. */
+.footer-floating-nav {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 5;
+  width: min(940px, calc(100% - 36px));
+  margin: 0;
+  transform: translateX(-50%);
+  gap: clamp(8px, 1.5vw, 18px);
+}
+.footer-wordmark {
+  z-index: 1;
+}
+.footer-nav-hint {
+  margin-top: clamp(52px, 8vw, 100px);
+}
+.footer-floating-nav a {
+  transform: translate3d(0, -260px, 0) rotate(var(--fall-tilt, 0deg));
+}
+@keyframes footer-pill-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -260px, 0) rotate(var(--fall-tilt, 0deg));
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 18px, 0) rotate(calc(var(--fall-tilt, 0deg) * -.3));
+  }
+  82% {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+}
+@media (max-width: 700px) {
+  .footer-floating-nav {
+    top: 55%;
+    width: calc(100% - 24px);
+    max-width: 390px;
+    gap: 8px;
+  }
+  .footer-floating-nav a {
+    padding: 8px 10px;
+  }
+}
