@@ -160,12 +160,21 @@ export default function Page() {
 
       <section className="contact-section contact-page" id="contact" aria-labelledby="contact-heading">
         <div className="contact-page-content">
-          <h2 className="contact-heading" id="contact-heading">LET’S CONNECT.</h2>
+          <a className="contact-email" id="contact-heading" href="mailto:">EMAIL@GMAIL.COM</a>
           <div className="contact-socials">
             <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">linkedin</a>
             <a href="https://github.com/" target="_blank" rel="noreferrer">github</a>
             <a href="mailto:">email</a>
           </div>
+          <a className="contact-orbit-link" href="mailto:" aria-label="Let's get in touch">
+            <svg className="contact-orbit" viewBox="0 0 320 320" role="img" aria-hidden="true">
+              <defs>
+                <path id="contact-orbit-path" d="M160,160 m-126,0 a126,126 0 1,1 252,0 a126,126 0 1,1 -252,0" />
+              </defs>
+              <text textLength="790" lengthAdjust="spacing"><textPath href="#contact-orbit-path" startOffset="0%">LET’S GET IN TOUCH · LET’S GET IN TOUCH · </textPath></text>
+            </svg>
+            <span>OR JUST SAY<br />HELLO</span>
+          </a>
           <p className="contact-page-note">HAVE A LOVELY DAY ✳</p>
         </div>
       </section>
