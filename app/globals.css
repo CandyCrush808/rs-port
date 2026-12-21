@@ -1153,3 +1153,54 @@ html, body {
     padding: 8px 10px;
   }
 }
+
+
+/* Reference-style footer: pills fall separately from above and scatter across the oversized name. */
+.footer-landing { min-height: clamp(500px, 64vw, 780px); }
+.footer-floating-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  margin: 0;
+  transform: none;
+  pointer-events: none;
+}
+.footer-floating-nav a {
+  position: absolute;
+  display: inline-flex;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translate3d(0, -420px, 0) rotate(var(--fall-tilt, 0deg));
+}
+.footer-floating-nav a:nth-child(1) { left: 15%; top: 56%; --fall-tilt: -13deg; }
+.footer-floating-nav a:nth-child(2) { left: 31%; top: 64%; --fall-tilt: 8deg; }
+.footer-floating-nav a:nth-child(3) { left: 43%; top: 59%; --fall-tilt: -7deg; }
+.footer-floating-nav a:nth-child(4) { left: 57%; top: 53%; --fall-tilt: 13deg; }
+.footer-floating-nav a:nth-child(5) { left: 70%; top: 63%; --fall-tilt: -10deg; }
+.footer-floating-nav a:nth-child(6) { left: 83%; top: 57%; --fall-tilt: 9deg; }
+.site-footer.is-visible .footer-floating-nav a {
+  animation: footer-pill-drop 1150ms cubic-bezier(.2,.8,.25,1.12) forwards;
+}
+.site-footer.is-visible .footer-floating-nav a:nth-child(1) { animation-delay: 80ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(2) { animation-delay: 240ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(3) { animation-delay: 390ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(4) { animation-delay: 540ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(5) { animation-delay: 690ms; }
+.site-footer.is-visible .footer-floating-nav a:nth-child(6) { animation-delay: 840ms; }
+@keyframes footer-pill-drop {
+  0% { opacity: 0; transform: translate3d(0, -420px, 0) rotate(var(--fall-tilt, 0deg)); }
+  70% { opacity: 1; transform: translate3d(0, 22px, 0) rotate(calc(var(--fall-tilt, 0deg) * 1.15)); }
+  86% { transform: translate3d(0, -9px, 0) rotate(calc(var(--fall-tilt, 0deg) * .85)); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--fall-tilt, 0deg)); }
+}
+@media (max-width: 700px) {
+  .footer-landing { min-height: 540px; }
+  .footer-floating-nav a:nth-child(1) { left: 5%; top: 55%; }
+  .footer-floating-nav a:nth-child(2) { left: 34%; top: 62%; }
+  .footer-floating-nav a:nth-child(3) { left: 62%; top: 55%; }
+  .footer-floating-nav a:nth-child(4) { left: 12%; top: 69%; }
+  .footer-floating-nav a:nth-child(5) { left: 43%; top: 72%; }
+  .footer-floating-nav a:nth-child(6) { left: 70%; top: 67%; }
+}
