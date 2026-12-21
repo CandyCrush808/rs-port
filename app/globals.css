@@ -1531,3 +1531,133 @@ html, body {
 .say-hello-footer .footer-legal-line {
   border-top-color: rgb(23 22 21 / 13%);
 }
+
+
+/* Full-screen illustrated contact page with a continuously rotating circular CTA. */
+.contact-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(28px, 4.8vw, 72px) clamp(24px, 6vw, 86px);
+  overflow: hidden;
+  color: #111;
+  background-color: #f8f6ed;
+  background-image: url('/contact-character.webp');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.contact-page-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(100svh - clamp(56px, 9.6vw, 144px));
+}
+.contact-email {
+  display: inline-block;
+  max-width: 58vw;
+  color: #101010;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: clamp(48px, 7.4vw, 112px);
+  font-stretch: condensed;
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: scaleX(.78);
+  transform-origin: left center;
+}
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 7vw, 104px);
+  margin-top: clamp(34px, 5vw, 70px);
+}
+.contact-socials a {
+  color: #151515;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.contact-socials a:hover {
+  opacity: .65;
+  transform: translateY(-2px);
+}
+.contact-orbit-link {
+  position: absolute;
+  left: clamp(-42px, -2vw, -12px);
+  bottom: clamp(-66px, -4vw, -28px);
+  display: grid;
+  width: clamp(230px, 24vw, 360px);
+  aspect-ratio: 1;
+  place-items: center;
+  color: #111;
+  text-decoration: none;
+}
+.contact-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: contact-orbit-spin 17s linear infinite;
+  transform-origin: center;
+}
+.contact-orbit text {
+  fill: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.contact-orbit-link > span {
+  color: #28251f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+  text-align: center;
+}
+.contact-page-note {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  color: rgb(17 17 17 / 58%);
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+@keyframes contact-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-orbit { animation: none; }
+}
+@media (max-width: 700px) {
+  .contact-page {
+    min-height: 88svh;
+    padding: 28px 22px;
+    background-position: 58% center;
+  }
+  .contact-page-content { min-height: calc(88svh - 56px); }
+  .contact-email {
+    max-width: 94vw;
+    font-size: clamp(38px, 10vw, 64px);
+  }
+  .contact-socials {
+    gap: 34px;
+    margin-top: 28px;
+  }
+  .contact-socials a { font-size: 15px; }
+  .contact-orbit-link {
+    left: -42px;
+    bottom: -44px;
+    width: clamp(205px, 56vw, 280px);
+  }
+  .contact-orbit text { font-size: 25px; }
+  .contact-page-note { right: 0; bottom: 2px; font-size: 7px; }
+}
