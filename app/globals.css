@@ -1379,3 +1379,126 @@ html, body {
   .footer-info-column:last-child { border-bottom: 0; }
   .footer-legal-line { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 14px; }
 }
+
+
+/* Responsive sizing for the Say Hello footer across desktop, tablet and mobile. */
+.say-hello-footer {
+  padding-inline: clamp(10px, 2.4vw, 34px);
+  padding-bottom: clamp(10px, 2.4vw, 34px);
+}
+.say-hello-footer .footer-hello {
+  max-width: 1800px;
+  margin-inline: auto;
+}
+.say-hello-footer .footer-hello-heading {
+  min-height: clamp(170px, 27vw, 390px);
+  padding-inline: clamp(12px, 2vw, 30px);
+}
+.say-hello-footer .footer-hello-heading h2 {
+  font-size: clamp(48px, 16.5vw, 250px);
+  letter-spacing: -.105em;
+  line-height: .82;
+}
+.say-hello-footer .footer-info-grid {
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+}
+.say-hello-footer .footer-info-column {
+  min-width: 0;
+}
+.say-hello-footer .footer-info-column a {
+  overflow-wrap: anywhere;
+}
+.say-hello-footer .footer-legal-line {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1050px) {
+  .say-hello-footer .footer-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .say-hello-footer .footer-info-column:nth-child(2) {
+    border-right: 0;
+  }
+  .say-hello-footer .footer-info-column:nth-child(-n + 2) {
+    border-bottom: 1px solid rgb(23 22 21 / 12%);
+  }
+  .say-hello-footer .footer-info-column {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 600px) {
+  .say-hello-footer {
+    padding-inline: 10px;
+    padding-bottom: 10px;
+  }
+  .say-hello-footer .footer-hello-heading {
+    min-height: clamp(145px, 42vw, 210px);
+    padding: 42px 8px 12px;
+  }
+  .say-hello-footer .footer-hello-heading h2 {
+    font-size: clamp(43px, 15.8vw, 96px);
+    letter-spacing: -.105em;
+  }
+  .say-hello-footer .footer-sticker {
+    font-size: 7px;
+    padding: 6px 8px;
+  }
+  .say-hello-footer .footer-sticker-left {
+    top: 6%;
+    left: 3%;
+  }
+  .say-hello-footer .footer-sticker-right {
+    top: 5%;
+    right: 4%;
+    min-width: 38px;
+    min-height: 32px;
+    font-size: 12px;
+  }
+  .say-hello-footer .footer-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .say-hello-footer .footer-info-column {
+    min-height: 0;
+    padding: 19px 12px 22px;
+    gap: 9px;
+  }
+  .say-hello-footer .footer-label {
+    margin-bottom: 9px;
+    font-size: 8px;
+  }
+  .say-hello-footer .footer-email-link {
+    font-size: clamp(18px, 5.5vw, 24px);
+  }
+  .say-hello-footer .footer-info-column > a:not(.footer-email-link):not(.footer-book-link) {
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .say-hello-footer .footer-location-note {
+    font-size: 8px;
+  }
+  .say-hello-footer .footer-legal-line {
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 9px 18px;
+    padding: 13px 12px;
+    font-size: 7px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 380px) {
+  .say-hello-footer .footer-hello-heading h2 {
+    font-size: 14.8vw;
+  }
+  .say-hello-footer .footer-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .say-hello-footer .footer-info-column {
+    border-right: 0;
+    border-bottom: 1px solid rgb(23 22 21 / 12%);
+    padding: 18px 14px;
+  }
+  .say-hello-footer .footer-info-column:last-child {
+    border-bottom: 0;
+  }
+}
