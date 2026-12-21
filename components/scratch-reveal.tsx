@@ -3,10 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 
-const topImageUrl =
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-A0FtKEqVMFMTrd5IMJdWJbVdqSWtG8.png'
-const revealedImageUrl =
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-5xkOECPvjwk3dcD1hgUi0TqJmaGMqw.jpg'
+const topImageUrl = '/images/chibi-watercolour.webp'
+const revealedImageUrl = '/images/chibi-sleepy-camel.webp'
 
 export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -70,7 +68,7 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
     if (!context || !borderContext) return
 
     setStarted(true)
-    const radius = Math.max(18, bounds.width * 0.047)
+    const radius = Math.max(18, bounds.width * 0.025)
     context.globalCompositeOperation = 'destination-out'
     const eraseCircle = (x: number, y: number) => {
       const gradient = context.createRadialGradient(x, y, radius * 0.3, x, y, radius)
@@ -102,16 +100,12 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
           const normalX = Number(alphaAt(x - 1, y) >= 180) - Number(alphaAt(x + 1, y) >= 180)
           const normalY = Number(alphaAt(x, y - 1) >= 180) - Number(alphaAt(x, y + 1) >= 180)
           if (normalX === 0 && normalY === 0) continue
-
           const tangent = (normalX !== 0 ? top + y : left + x) / scale
-          const roughness =
-            (Math.sin(tangent * 0.31) * 2.8 + Math.sin(tangent * 0.085 + 1.7) * 1.5) * scale
+          const roughness = (Math.sin(tangent * 0.31) * 2.8 + Math.sin(tangent * 0.085 + 1.7) * 1.5) * scale
           const offsetX = Math.round(normalX * roughness)
           const offsetY = Math.round(normalY * roughness)
-          const tornWidth =
-            1.7 + (Math.sin(tangent * 0.17) + 1) * 0.7 + (Math.sin(tangent * 0.052 + 1.6) + 1) * 0.25
+          const tornWidth = 1.7 + (Math.sin(tangent * 0.17) + 1) * 0.7 + (Math.sin(tangent * 0.052 + 1.6) + 1) * 0.25
           const thickness = Math.max(1, Math.round(tornWidth * scale))
-
           for (let edge = 0; edge < thickness; edge++) {
             const edgeX = left + x + offsetX + normalX * edge
             const edgeY = top + y + offsetY + normalY * edge
@@ -127,10 +121,7 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
       const steps = Math.max(1, Math.ceil(distance / (radius * 0.32)))
       for (let step = 1; step <= steps; step++) {
         const progress = step / steps
-        eraseCircle(
-          previous.x + (point.x - previous.x) * progress,
-          previous.y + (point.y - previous.y) * progress,
-        )
+        eraseCircle(previous.x + (point.x - previous.x) * progress, previous.y + (point.y - previous.y) * progress)
       }
     } else {
       eraseCircle(point.x, point.y)
@@ -147,9 +138,7 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
         sampleContext.drawImage(canvas, 0, 0, sample.width, sample.height)
         const pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data
         let transparent = 0
-        for (let index = 3; index < pixels.length; index += 4) {
-          if (pixels[index] < 80) transparent++
-        }
+        for (let index = 3; index < pixels.length; index += 4) if (pixels[index] < 80) transparent++
         if (transparent / (sample.width * sample.height) >= 0.6) {
           completeRef.current = true
           setComplete(true)
@@ -168,26 +157,12 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
 
   return (
     <div className={`scratch-frame${complete ? ' is-complete' : ''}`}>
-      <img
-        ref={imageRef}
-        className="scratch-underlay"
-        src={topImageUrl}
-        alt="Aashi’s original anime-style portrait at her desk"
-        crossOrigin="anonymous"
-        draggable={false}
-        onLoad={sizeCanvas}
-      />
-      <img
-        className="scratch-revealed"
-        src={revealedImageUrl}
-        alt="Aashi’s smiling pixel-art portrait"
-        crossOrigin="anonymous"
-        draggable={false}
-      />
+      <img ref={imageRef} className="scratch-underlay" src={topImageUrl} alt="Chibi girl on warm watercolour paper" draggable={false} />
+      <img className="scratch-revealed" src={revealedImageUrl} alt="Sleepy chibi girl in a camel coat" draggable={false} />
       <canvas
         ref={canvasRef}
         className="scratch-canvas"
-        aria-label="Scratch the portrait to reveal the hidden pixel-art illustration"
+        aria-label="Scratch the first illustration to reveal the sleepy chibi girl underneath"
         role="img"
         style={{ opacity: ready && !complete ? 1 : 0 }}
         onPointerDown={(event) => {
@@ -197,9 +172,7 @@ export function ScratchReveal({ onComplete }: { onComplete: () => void }) {
           event.currentTarget.setPointerCapture(event.pointerId)
           scratchAt(event)
         }}
-        onPointerMove={(event) => {
-          if (drawingRef.current) scratchAt(event)
-        }}
+        onPointerMove={(event) => { if (drawingRef.current) scratchAt(event) }}
         onPointerUp={(event) => {
           if (drawingRef.current) scratchAt(event, true)
           finishStroke()
