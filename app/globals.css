@@ -1692,3 +1692,38 @@ html, body {
   letter-spacing: -.045em;
   line-height: 1.2;
 }
+
+
+/* Typography and palette only: preserve the existing Contact layout and artwork. */
+.contact-page {
+  color: #30271f;
+  background-color: #eeeade;
+}
+.contact-email {
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+.contact-socials a {
+  color: #655b50;
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.contact-orbit-link {
+  color: #30271f;
+}
+.contact-orbit text {
+  fill: #9a7258;
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+}
+.contact-orbit-link > span {
+  color: #30271f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.contact-page-note {
+  color: #81766a;
+}
