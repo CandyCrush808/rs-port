@@ -7,9 +7,11 @@ const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Cont
 
 const skills = ['HTML & CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript', 'UI / UX Design']
 const projectCards = [
-  { number: '01', title: 'A project in progress', detail: 'A space to introduce a project, the problem it solves, and the ideas behind the experience.' },
-  { number: '02', title: 'Something I created', detail: 'Showcase the tools, technologies, and creative decisions that brought this work to life.' },
-  { number: '03', title: 'More experiments', detail: 'A collection of experiments, explorations, and things I have enjoyed building.' },
+  { number: '01', title: 'Falls', detail: 'A visual exploration of nature and immersive imagery.', image: 'https://images.unsplash.com/photo-1432400109172-6ce7b4c8e6c5?auto=format&fit=crop&w=1400&q=85' },
+  { number: '02', title: 'Into the wild', detail: 'A quiet study of landscapes, colour, and atmosphere.', image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85' },
+  { number: '03', title: 'Forest notes', detail: 'An exploration of texture, light, and the natural world.', image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85' },
+  { number: '04', title: 'Mountain air', detail: 'A collection of places and moments worth remembering.', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85' },
+  { number: '05', title: 'Open skies', detail: 'A little inspiration from the world outside the screen.', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85' },
 ]
 const achievementCards = [
   { number: '01', title: 'Milestones', detail: 'Add a meaningful milestone, award, or recognition here.' },
@@ -126,13 +128,26 @@ export default function Page() {
             <h2 id="projects-heading">Selected<br /><em>projects.</em></h2>
             <p className="section-intro">A home for the ideas, experiments, and digital experiences I bring to life.</p>
           </div>
-          <div className="feature-grid">
-            {projectCards.map((project) => (
-              <article className="feature-card project-card" key={project.number}>
-                <span className="feature-number">{project.number} / PROJECT</span>
-                <div className="feature-art" aria-hidden="true"><span>✳</span></div>
-                <h3>{project.title}</h3>
-                <p>{project.detail}</p>
+          <div className="project-gallery" aria-label="Featured projects">
+            {projectCards.map((project, index) => (
+              <article
+                className={`project-panel${index === 0 ? ' is-default-open' : ''}`}
+                key={project.number}
+                tabIndex={0}
+                aria-label={`${project.title}. ${project.detail}`}
+              >
+                <div
+                  className="project-panel-image"
+                  style={{ backgroundImage: `url("${project.image}")` }}
+                  role="img"
+                  aria-label={project.title}
+                />
+                <div className="project-panel-shade" aria-hidden="true" />
+                <div className="project-panel-caption">
+                  <span className="project-panel-index">{project.number}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.detail}</p>
+                </div>
               </article>
             ))}
           </div>
