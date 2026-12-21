@@ -10,6 +10,7 @@ export default function Page() {
         <p className="hero-greeting">Hello,</p>
         <h1>I'm <span>Radhika</span><br />Suryawanshi</h1>
       </section>
+      <p className="break-surface">BREAK THE SURFACE <span aria-hidden="true">↗</span></p>
     </main>
   )
 }
