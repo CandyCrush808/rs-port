@@ -2041,3 +2041,111 @@ html, body {
   .skill-item:hover .skill-char,
   .skill-item:focus-within .skill-char { animation: none; }
 }
+
+
+/* Continuous achievement film reel — same editorial layout, palette and type system. */
+.achievement-filmstrip {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  padding: 25px 0;
+  overflow: hidden;
+  background: #30271f;
+  border-radius: 5px;
+  isolation: isolate;
+}
+.achievement-filmstrip::before,
+.achievement-filmstrip::after {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  left: 0;
+  height: 12px;
+  content: "";
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f7f4eb 0 13px, transparent 13px 25px);
+  opacity: .95;
+}
+.achievement-filmstrip::before { top: 7px; }
+.achievement-filmstrip::after { bottom: 7px; }
+.achievement-filmstrip-track {
+  display: flex;
+  width: max-content;
+  animation: achievement-reel-scroll 34s linear infinite;
+  will-change: transform;
+}
+.achievement-filmstrip:hover .achievement-filmstrip-track {
+  animation-play-state: paused;
+}
+.achievement-filmstrip-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 6px;
+}
+.achievement-frame {
+  position: relative;
+  flex: 0 0 clamp(270px, 32vw, 430px);
+  height: clamp(205px, 25vw, 315px);
+  overflow: hidden;
+  border: 5px solid #eeeade;
+  border-radius: 3px;
+  background: #655b50;
+}
+.achievement-frame-image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: sepia(.2) saturate(.72);
+  transition: filter 450ms ease, transform 700ms ease;
+}
+.achievement-frame:hover .achievement-frame-image {
+  filter: sepia(0) saturate(1);
+  transform: scale(1.045);
+}
+.achievement-frame-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(30 24 19 / 5%) 20%, rgb(30 24 19 / 82%) 100%);
+}
+.achievement-frame-caption {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 28px 1fr 20px;
+  align-items: end;
+  gap: 12px;
+  color: #f7f4eb;
+}
+.achievement-frame-caption .achievement-number,
+.achievement-frame-caption .achievement-mark { color: #d7b99d; }
+.achievement-frame-caption h3 {
+  margin: 0 0 5px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(21px, 2.1vw, 29px);
+  font-weight: 500;
+}
+.achievement-frame-caption p {
+  max-width: 300px;
+  margin: 0;
+  color: rgb(247 244 235 / 78%);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@keyframes achievement-reel-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .achievement-filmstrip { padding: 22px 0; }
+  .achievement-filmstrip-group { gap: 9px; }
+  .achievement-frame { flex-basis: 78vw; height: 235px; }
+  .achievement-frame-caption { right: 14px; bottom: 14px; left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-filmstrip-track { animation: none; }
+}
