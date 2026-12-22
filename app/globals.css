@@ -2043,60 +2043,85 @@ html, body {
 }
 
 
-/* Curved, continuous achievement film reel — existing section heading and framework remain intact. */
+/* Continuous curved achievement film reel.
+   The film band, perforations and frames share one arc rather than sitting in a clipped box. */
 .achievement-filmstrip {
   position: relative;
   width: calc(100% + 2 * clamp(16px, 5vw, 72px));
+  height: clamp(330px, 35vw, 430px);
   margin: 28px calc(-1 * clamp(16px, 5vw, 72px)) 0;
-  padding: clamp(34px, 4vw, 52px) 0;
   overflow: hidden;
   isolation: isolate;
   background: #30271f;
-  clip-path: polygon(0 12%, 12% 18%, 25% 22%, 38% 22%, 50% 18%, 63% 12%, 76% 8%, 88% 7%, 100% 10%, 100% 90%, 88% 88%, 76% 92%, 63% 98%, 50% 100%, 38% 96%, 25% 90%, 12% 83%, 0 78%);
+  border-radius: 50% / 20%;
+  clip-path: none;
 }
 .achievement-filmstrip::before,
 .achievement-filmstrip::after {
   position: absolute;
   z-index: 4;
-  right: -2%;
-  left: -2%;
-  height: 14px;
+  right: -1%;
+  left: -1%;
+  height: 13px;
   content: "";
   pointer-events: none;
-  background: repeating-linear-gradient(90deg, #eeeade 0 12px, transparent 12px 25px);
-  opacity: .98;
+  background: repeating-linear-gradient(
+    90deg,
+    #eeeade 0 12px,
+    transparent 12px 24px
+  );
+  background-size: 24px 13px;
 }
-.achievement-filmstrip::before { top: 14%; transform: rotate(-1.2deg); }
-.achievement-filmstrip::after { bottom: 14%; transform: rotate(1.2deg); }
+.achievement-filmstrip::before {
+  top: 18%;
+  border-radius: 50%;
+  transform: rotate(-1.5deg) scaleX(1.04);
+}
+.achievement-filmstrip::after {
+  bottom: 18%;
+  border-radius: 50%;
+  transform: rotate(1.5deg) scaleX(1.04);
+}
 .achievement-filmstrip-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
   display: flex;
   width: max-content;
-  animation: achievement-reel-scroll 38s linear infinite;
+  align-items: center;
+  animation: achievement-reel-scroll 36s linear infinite;
   will-change: transform;
 }
-.achievement-filmstrip:hover .achievement-filmstrip-track { animation-play-state: paused; }
+.achievement-filmstrip:hover .achievement-filmstrip-track {
+  animation-play-state: paused;
+}
 .achievement-filmstrip-group {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 18px);
-  padding: 0 9px;
+  gap: 10px;
+  padding: 0 5px;
 }
 .achievement-frame {
   position: relative;
-  flex: 0 0 clamp(245px, 29vw, 390px);
-  height: clamp(190px, 22vw, 285px);
+  flex: 0 0 clamp(230px, 27vw, 355px);
+  height: clamp(160px, 18vw, 235px);
   overflow: hidden;
   border: 5px solid #eeeade;
   border-radius: 2px;
   background: #655b50;
-  box-shadow: 0 10px 28px rgb(20 16 12 / 20%);
+  box-shadow: 0 8px 22px rgb(20 16 12 / 24%);
 }
-.achievement-frame:nth-child(5n + 1) { transform: rotate(-4deg) translateY(10px); }
-.achievement-frame:nth-child(5n + 2) { transform: rotate(-2deg) translateY(4px); }
-.achievement-frame:nth-child(5n + 3) { transform: rotate(0deg) translateY(-2px); }
-.achievement-frame:nth-child(5n + 4) { transform: rotate(2deg) translateY(4px); }
-.achievement-frame:nth-child(5n) { transform: rotate(4deg) translateY(10px); }
+.achievement-frame:nth-child(10n + 1) { transform: translateY(-34px) rotate(-5deg); }
+.achievement-frame:nth-child(10n + 2) { transform: translateY(-22px) rotate(-4deg); }
+.achievement-frame:nth-child(10n + 3) { transform: translateY(-10px) rotate(-2.5deg); }
+.achievement-frame:nth-child(10n + 4) { transform: translateY(3px) rotate(-1deg); }
+.achievement-frame:nth-child(10n + 5) { transform: translateY(12px) rotate(0deg); }
+.achievement-frame:nth-child(10n + 6) { transform: translateY(12px) rotate(1deg); }
+.achievement-frame:nth-child(10n + 7) { transform: translateY(3px) rotate(2.5deg); }
+.achievement-frame:nth-child(10n + 8) { transform: translateY(-10px) rotate(4deg); }
+.achievement-frame:nth-child(10n + 9) { transform: translateY(-22px) rotate(5deg); }
+.achievement-frame:nth-child(10n) { transform: translateY(-34px) rotate(4deg); }
 .achievement-frame-image {
   position: absolute;
   inset: 0;
@@ -2105,7 +2130,10 @@ html, body {
   filter: sepia(.18) saturate(.78);
   transition: filter 450ms ease, transform 700ms ease;
 }
-.achievement-frame:hover .achievement-frame-image { filter: sepia(0) saturate(1); transform: scale(1.045); }
+.achievement-frame:hover .achievement-frame-image {
+  filter: sepia(0) saturate(1);
+  transform: scale(1.045);
+}
 .achievement-frame-shade {
   position: absolute;
   inset: 0;
@@ -2113,13 +2141,13 @@ html, body {
 }
 .achievement-frame-caption {
   position: absolute;
-  right: 18px;
-  bottom: 17px;
-  left: 18px;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
   display: grid;
-  grid-template-columns: 26px 1fr 18px;
+  grid-template-columns: 24px 1fr 16px;
   align-items: end;
-  gap: 10px;
+  gap: 9px;
   color: #f7f4eb;
 }
 .achievement-frame-caption .achievement-number,
@@ -2127,7 +2155,7 @@ html, body {
 .achievement-frame-caption h3 {
   margin: 0 0 5px;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(20px, 2vw, 27px);
+  font-size: clamp(19px, 1.9vw, 25px);
   font-weight: 500;
 }
 .achievement-frame-caption p {
@@ -2138,20 +2166,23 @@ html, body {
   line-height: 1.5;
 }
 @keyframes achievement-reel-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(-50%, -50%, 0); }
 }
 @media (max-width: 640px) {
   .achievement-filmstrip {
     width: calc(100% + 32px);
+    height: 300px;
     margin-right: -16px;
     margin-left: -16px;
-    padding: 30px 0;
+    border-radius: 50% / 14%;
   }
-  .achievement-filmstrip-group { gap: 10px; }
-  .achievement-frame { flex-basis: 76vw; height: 225px; }
-  .achievement-frame-caption { right: 13px; bottom: 13px; left: 13px; }
+  .achievement-filmstrip::before { top: 16%; }
+  .achievement-filmstrip::after { bottom: 16%; }
+  .achievement-filmstrip-group { gap: 9px; }
+  .achievement-frame { flex-basis: 76vw; height: 185px; }
+  .achievement-frame-caption { right: 12px; bottom: 12px; left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .achievement-filmstrip-track { animation: none; }
+  .achievement-filmstrip-track { animation: none; transform: translateY(-50%); }
 }
