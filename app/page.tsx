@@ -113,7 +113,18 @@ export default function Page() {
             {skills.map((skill, index) => (
               <div className="skill-item" key={skill}>
                 <span className="skill-index">0{index + 1}</span>
-                <span className="skill-name">{skill}</span>
+                <span className="skill-name" aria-label={skill}>
+                  {Array.from(skill).map((character, characterIndex) => (
+                    <span
+                      className={character === ' ' ? 'skill-char skill-char-space' : 'skill-char'}
+                      key={characterIndex}
+                      aria-hidden="true"
+                      style={{ animationDelay: `${characterIndex * 42}ms` }}
+                    >
+                      {character === ' ' ? '\u00a0' : character}
+                    </span>
+                  ))}
+                </span>
                 <span className="skill-star" aria-hidden="true">✳</span>
               </div>
             ))}
