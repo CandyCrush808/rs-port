@@ -14,9 +14,9 @@ const projectCards = [
   { number: '05', title: 'Open skies', detail: 'A little inspiration from the world outside the screen.', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85' },
 ]
 const achievementCards = [
-  { number: '01', title: 'Milestones', detail: 'Add a meaningful milestone, award, or recognition here.' },
-  { number: '02', title: 'Learning & growth', detail: 'Highlight a course, certification, workshop, or learning achievement.' },
-  { number: '03', title: 'Beyond the screen', detail: 'Share a competition, collaboration, or personal accomplishment.' },
+  { number: '01', title: 'Milestones', detail: 'Add a meaningful milestone, award, or recognition here.', image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85' },
+  { number: '02', title: 'Learning & growth', detail: 'Highlight a course, certification, workshop, or learning achievement.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85' },
+  { number: '03', title: 'Beyond the screen', detail: 'Share a competition, collaboration, or personal accomplishment.', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85' },
 ]
 
 export default function Page() {
@@ -172,14 +172,32 @@ export default function Page() {
             <h2>Little<br /><em>victories.</em></h2>
             <p className="section-intro" id="achievements-heading">Progress is made of moments worth remembering — this is where they belong.</p>
           </div>
-          <div className="achievement-list">
-            {achievementCards.map((achievement) => (
-              <article className="achievement-item" key={achievement.number}>
-                <span className="achievement-number">{achievement.number}</span>
-                <div><h3>{achievement.title}</h3><p>{achievement.detail}</p></div>
-                <span className="achievement-mark" aria-hidden="true">↗</span>
-              </article>
-            ))}
+          <div className="achievement-filmstrip" aria-label="Achievements film reel">
+            <div className="achievement-filmstrip-track">
+              {[0, 1].map((loop) => (
+                <div className="achievement-filmstrip-group" key={loop} aria-hidden={loop === 1}>
+                  {achievementCards.map((achievement) => (
+                    <article className="achievement-frame" key={achievement.number}>
+                      <div
+                        className="achievement-frame-image"
+                        style={{ backgroundImage: `url("${achievement.image}")` }}
+                        role="img"
+                        aria-label={achievement.title}
+                      />
+                      <div className="achievement-frame-shade" aria-hidden="true" />
+                      <div className="achievement-frame-caption">
+                        <span className="achievement-number">{achievement.number}</span>
+                        <div>
+                          <h3>{achievement.title}</h3>
+                          <p>{achievement.detail}</p>
+                        </div>
+                        <span className="achievement-mark" aria-hidden="true">✳</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
