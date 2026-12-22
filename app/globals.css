@@ -2207,3 +2207,144 @@ html, body {
 .skill-shop-caption { margin: 15px 0 0; color: #68766b; font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: .13em; text-align: center; }
 @media (max-width: 640px) { .skill-shop { padding: 10px; } .skill-shop-topline { min-height: 46px; margin-bottom: 10px; } .skill-shop-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px; } .skill-shop-card { min-height: 178px; padding: 10px 7px 0; } .skill-shop-card-footer { width: calc(100% + 14px); } }
 @media (prefers-reduced-motion: reduce) { .skill-shop-card, .skill-shop-icon { transition: none; } }
+
+
+/* Art-direction pass: keep the existing compositions and motion, refine only the static finish. */
+:root {
+  --ink: #30271f;
+  --paper: #eeeade;
+  --muted-ink: #756b60;
+  --rule: rgb(48 39 31 / 18%);
+  --clay: #a85f49;
+}
+
+/* Navigation: retain the fixed pill and active/hover behavior, remove the floating UI shadow. */
+.hero-nav a {
+  border-color: transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  font-size: 11px;
+  letter-spacing: .015em;
+}
+.hero-nav a:hover,
+.hero-nav a:focus-visible {
+  box-shadow: none;
+}
+.hero-nav a.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Shared section rhythm and editorial type proportions. */
+.section-inner,
+.about-inner {
+  width: min(1320px, calc(100% - 2 * clamp(22px, 5.5vw, 84px)));
+  margin-inline: auto;
+}
+.section-eyebrow,
+.about-eyebrow {
+  letter-spacing: .13em;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.section-heading-row h2,
+.about-heading-wrap h2 {
+  letter-spacing: -.065em;
+  line-height: .98;
+  font-weight: 500;
+}
+.section-intro,
+.about-copy p {
+  max-width: 43ch;
+  line-height: 1.72;
+}
+
+/* Skills: preserve the shop concept, but make it feel like a considered catalogue shelf. */
+.skill-shop {
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 0;
+  background: #e2e0d4;
+  box-shadow: none;
+}
+.skill-shop-topline {
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding-inline: clamp(10px, 1.5vw, 20px);
+  border: 0;
+  border-bottom: 1px solid rgb(48 39 31 / 20%);
+  background: transparent;
+}
+.skill-shop-title {
+  color: var(--ink);
+  font-size: clamp(18px, 1.9vw, 25px);
+  letter-spacing: .07em;
+}
+.skill-shop-note { color: var(--muted-ink); letter-spacing: .09em; }
+.skill-shop-shelf {
+  gap: 1px;
+  padding: 1px;
+  border: 0;
+  background: rgb(48 39 31 / 16%);
+  box-shadow: none;
+}
+.skill-shop-card {
+  min-height: clamp(178px, 17vw, 218px);
+  padding: 14px 12px 0;
+  border: 0;
+  background: #f3f0e7;
+  box-shadow: none;
+}
+.skill-shop-card:hover,
+.skill-shop-card:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--clay);
+}
+.skill-shop-card-type { color: #82786d; font-size: 8px; letter-spacing: .12em; }
+.skill-shop-icon {
+  width: clamp(52px, 6vw, 72px);
+  border: 0;
+  border-radius: 50%;
+  background: #e5e6dc;
+  color: #52645b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.skill-shop-name {
+  color: var(--ink);
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 500;
+}
+.skill-shop-meter { height: 3px; background: #dedbd0; }
+.skill-shop-meter span { background: var(--clay); }
+.skill-shop-card-footer {
+  width: calc(100% + 24px);
+  padding: 8px 12px;
+  color: #625e52;
+  background: #e4e6dc;
+}
+.skill-shop-caption { color: #766e61; letter-spacing: .1em; }
+
+/* Projects and achievement imagery: keep the existing hover and reel animations intact. */
+.project-panel { border-radius: 3px; }
+.project-panel-caption h3 { letter-spacing: -.035em; }
+.achievement-filmstrip { background: #30271f; }
+.achievement-frame { border-width: 3px; }
+.achievement-frame-caption h3 { letter-spacing: -.025em; }
+
+/* Footer and contact: use quiet rules instead of decorative depth. */
+.say-hello-footer .footer-hello-heading,
+.say-hello-footer .footer-info-column,
+.say-hello-footer .footer-legal-line { border-color: var(--rule); }
+.say-hello-footer .footer-sticker { box-shadow: none; }
+.contact-socials a {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .section-inner,
+  .about-inner { width: calc(100% - 40px); }
+  .skill-shop { padding: 10px; }
+  .skill-shop-card { min-height: 166px; }
+}
