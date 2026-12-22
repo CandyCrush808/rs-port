@@ -6,12 +6,12 @@ import { ScratchReveal } from '@/components/scratch-reveal'
 const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Contact']
 
 const skills = [
-  { name: 'HTML & CSS', type: 'WEB BASICS', level: '90%', icon: '🧩', progress: 90 },
-  { name: 'JavaScript', type: 'PROGRAMMING', level: '82%', icon: '⚡', progress: 82 },
-  { name: 'React', type: 'LIBRARY', level: '78%', icon: '⚛️', progress: 78 },
-  { name: 'Next.js', type: 'FRAMEWORK', level: '72%', icon: '▲', progress: 72 },
-  { name: 'TypeScript', type: 'PROGRAMMING', level: '68%', icon: '💠', progress: 68 },
-  { name: 'UI / UX Design', type: 'CREATIVE', level: '85%', icon: '🎨', progress: 85 },
+  { name: 'HTML & CSS', type: 'WEB BASICS', level: '90%', icon: 'H', progress: 90 },
+  { name: 'JavaScript', type: 'PROGRAMMING', level: '82%', icon: 'JS', progress: 82 },
+  { name: 'React', type: 'LIBRARY', level: '78%', icon: 'R', progress: 78 },
+  { name: 'Next.js', type: 'FRAMEWORK', level: '72%', icon: 'N', progress: 72 },
+  { name: 'TypeScript', type: 'PROGRAMMING', level: '68%', icon: 'TS', progress: 68 },
+  { name: 'UI / UX Design', type: 'CREATIVE', level: '85%', icon: 'UI', progress: 85 },
 ]
 const projectCards = [
   { number: '01', title: 'Falls', detail: 'A visual exploration of nature and immersive imagery.', image: 'https://images.unsplash.com/photo-1432400109172-6ce7b4c8e6c5?auto=format&fit=crop&w=1400&q=85' },
@@ -121,7 +121,6 @@ export default function Page() {
           <div className="skill-shop">
             <div className="skill-shop-topline">
               <span className="skill-shop-title">SKILL SHOP</span>
-              <span className="skill-shop-cat" aria-hidden="true">🐈</span>
               <span className="skill-shop-note">MY LITTLE TOOLKIT</span>
             </div>
             <div className="skill-shop-shelf">
