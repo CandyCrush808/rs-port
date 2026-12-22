@@ -14,9 +14,11 @@ const projectCards = [
   { number: '05', title: 'Open skies', detail: 'A little inspiration from the world outside the screen.', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85' },
 ]
 const achievementCards = [
-  { number: '01', title: 'Milestones', detail: 'Add a meaningful milestone, award, or recognition here.', image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85' },
-  { number: '02', title: 'Learning & growth', detail: 'Highlight a course, certification, workshop, or learning achievement.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85' },
-  { number: '03', title: 'Beyond the screen', detail: 'Share a competition, collaboration, or personal accomplishment.', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85' },
+  { number: '01', title: 'Milestones', detail: 'A meaningful milestone, award, or recognition.', image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85' },
+  { number: '02', title: 'Learning & growth', detail: 'Courses, certifications, workshops, and new skills.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85' },
+  { number: '03', title: 'Beyond the screen', detail: 'Competitions, collaborations, and personal wins.', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85' },
+  { number: '04', title: 'Creative practice', detail: 'Experiments, ideas, and projects that keep me curious.', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85' },
+  { number: '05', title: 'Next chapter', detail: 'More things to learn, build, and celebrate.', image: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=85' },
 ]
 
 export default function Page() {
