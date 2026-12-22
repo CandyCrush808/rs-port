@@ -2170,3 +2170,17 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .achievement-filmstrip-track { animation: none; }
 }
+
+
+/* When another project is hovered/focused, fully deactivate the default first panel. */
+.project-gallery:has(.project-panel:hover) .project-panel.is-default-open:not(:hover) .project-panel-caption,
+.project-gallery:has(.project-panel:focus-visible) .project-panel.is-default-open:not(:focus-visible) .project-panel-caption {
+  opacity: 0;
+  transform: translateY(13px);
+  transition-delay: 0ms;
+}
+.project-gallery:has(.project-panel:hover) .project-panel.is-default-open:not(:hover) .project-panel-image,
+.project-gallery:has(.project-panel:focus-visible) .project-panel.is-default-open:not(:focus-visible) .project-panel-image {
+  filter: grayscale(1) brightness(.68);
+  transform: scale(1.02);
+}
