@@ -2005,3 +2005,39 @@ html, body {
   .project-panel-image,
   .project-panel-caption { transition: none; }
 }
+
+
+/* Hover-driven animated typography for the existing Skills grid.
+   The letter-weight wave echoes the supplied animated text reference without changing the layout. */
+.skill-name {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: pre;
+  font-weight: 400;
+}
+.skill-char {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition: color 220ms ease;
+}
+.skill-item:hover .skill-char,
+.skill-item:focus-within .skill-char {
+  animation: skill-letter-wave 1.15s cubic-bezier(.22,.7,.25,1) both;
+}
+.skill-item:hover .skill-char-space,
+.skill-item:focus-within .skill-char-space {
+  animation: none;
+}
+.skill-item:hover .skill-char:nth-child(2n),
+.skill-item:focus-within .skill-char:nth-child(2n) {
+  color: #a85f49;
+}
+@keyframes skill-letter-wave {
+  0% { font-weight: 400; transform: translateY(0) scaleX(1); }
+  42% { font-weight: 700; transform: translateY(-3px) scaleX(1.035); }
+  100% { font-weight: 400; transform: translateY(0) scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-item:hover .skill-char,
+  .skill-item:focus-within .skill-char { animation: none; }
+}
