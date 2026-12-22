@@ -5,7 +5,14 @@ import { ScratchReveal } from '@/components/scratch-reveal'
 
 const navigation = ['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Contact']
 
-const skills = ['HTML & CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript', 'UI / UX Design']
+const skills = [
+  { name: 'HTML & CSS', type: 'WEB BASICS', level: '90%', icon: '🧩', progress: 90 },
+  { name: 'JavaScript', type: 'PROGRAMMING', level: '82%', icon: '⚡', progress: 82 },
+  { name: 'React', type: 'LIBRARY', level: '78%', icon: '⚛️', progress: 78 },
+  { name: 'Next.js', type: 'FRAMEWORK', level: '72%', icon: '▲', progress: 72 },
+  { name: 'TypeScript', type: 'PROGRAMMING', level: '68%', icon: '💠', progress: 68 },
+  { name: 'UI / UX Design', type: 'CREATIVE', level: '85%', icon: '🎨', progress: 85 },
+]
 const projectCards = [
   { number: '01', title: 'Falls', detail: 'A visual exploration of nature and immersive imagery.', image: 'https://images.unsplash.com/photo-1432400109172-6ce7b4c8e6c5?auto=format&fit=crop&w=1400&q=85' },
   { number: '02', title: 'Into the wild', detail: 'A quiet study of landscapes, colour, and atmosphere.', image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85' },
@@ -111,25 +118,29 @@ export default function Page() {
             <h2 id="skills-heading">Tools of<br /><em>my trade.</em></h2>
             <p className="section-intro">A growing toolkit for turning curious ideas into thoughtful digital experiences.</p>
           </div>
-          <div className="skills-grid">
-            {skills.map((skill, index) => (
-              <div className="skill-item" key={skill}>
-                <span className="skill-index">0{index + 1}</span>
-                <span className="skill-name" aria-label={skill}>
-                  {Array.from(skill).map((character, characterIndex) => (
-                    <span
-                      className={character === ' ' ? 'skill-char skill-char-space' : 'skill-char'}
-                      key={characterIndex}
-                      aria-hidden="true"
-                      style={{ animationDelay: `${characterIndex * 42}ms` }}
-                    >
-                      {character === ' ' ? '\u00a0' : character}
-                    </span>
-                  ))}
-                </span>
-                <span className="skill-star" aria-hidden="true">✳</span>
-              </div>
-            ))}
+          <div className="skill-shop">
+            <div className="skill-shop-topline">
+              <span className="skill-shop-title">SKILL SHOP</span>
+              <span className="skill-shop-cat" aria-hidden="true">🐈</span>
+              <span className="skill-shop-note">MY LITTLE TOOLKIT</span>
+            </div>
+            <div className="skill-shop-shelf">
+              {skills.map((skill, index) => (
+                <article className="skill-shop-card" key={skill.name} tabIndex={0}>
+                  <span className="skill-shop-card-type">{skill.type}</span>
+                  <div className="skill-shop-icon" aria-hidden="true">{skill.icon}</div>
+                  <h3 className="skill-shop-name">{skill.name}</h3>
+                  <div className="skill-shop-meter" aria-label={`${skill.name} proficiency: ${skill.level}`}>
+                    <span style={{ width: `${skill.progress}%` }} />
+                  </div>
+                  <div className="skill-shop-card-footer">
+                    <span>✦ {String(index + 1).padStart(2, '0')}</span>
+                    <strong>{skill.level}</strong>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="skill-shop-caption">COLLECTING SKILLS, ONE LITTLE STEP AT A TIME ✳</p>
           </div>
         </div>
       </section>
