@@ -174,32 +174,36 @@ export default function Page() {
             <h2>Little<br /><em>victories.</em></h2>
             <p className="section-intro" id="achievements-heading">Progress is made of moments worth remembering — this is where they belong.</p>
           </div>
-          <div className="achievement-filmstrip" aria-label="Achievements film reel">
-            <div className="achievement-filmstrip-track">
-              {[0, 1].map((loop) => (
-                <div className="achievement-filmstrip-group" key={loop} aria-hidden={loop === 1}>
-                  {achievementCards.map((achievement) => (
-                    <article className="achievement-frame" key={achievement.number}>
-                      <div
-                        className="achievement-frame-image"
-                        style={{ backgroundImage: `url("${achievement.image}")` }}
-                        role="img"
-                        aria-label={achievement.title}
-                      />
-                      <div className="achievement-frame-shade" aria-hidden="true" />
-                      <div className="achievement-frame-caption">
-                        <span className="achievement-number">{achievement.number}</span>
-                        <div>
-                          <h3>{achievement.title}</h3>
-                          <p>{achievement.detail}</p>
-                        </div>
-                        <span className="achievement-mark" aria-hidden="true">✳</span>
-                      </div>
-                    </article>
+          <div className="achievement-filmstrips" aria-label="Achievements film strips">
+            {['forward', 'reverse'].map((direction) => (
+              <div className={`achievement-filmstrip achievement-filmstrip-${direction}`} key={direction}>
+                <div className="achievement-filmstrip-track">
+                  {[0, 1].map((loop) => (
+                    <div className="achievement-filmstrip-group" key={loop} aria-hidden={loop === 1}>
+                      {achievementCards.map((achievement) => (
+                        <article className="achievement-frame" key={achievement.number}>
+                          <div
+                            className="achievement-frame-image"
+                            style={{ backgroundImage: `url("${achievement.image}")` }}
+                            role="img"
+                            aria-label={achievement.title}
+                          />
+                          <div className="achievement-frame-shade" aria-hidden="true" />
+                          <div className="achievement-frame-caption">
+                            <span className="achievement-number">{achievement.number}</span>
+                            <div>
+                              <h3>{achievement.title}</h3>
+                              <p>{achievement.detail}</p>
+                            </div>
+                            <span className="achievement-mark" aria-hidden="true">✳</span>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
                   ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
